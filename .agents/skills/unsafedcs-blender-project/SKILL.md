@@ -18,13 +18,16 @@ description: Route Blender and DCS 3D asset tasks to the shared user-wide Blende
    `python tools/shared-blender-skills/unsafedcs-blender-pipeline/scripts/install.py`.
    On Windows `py -3` may replace `python`. Do not install into a temporary cloud
    home and claim that the Windows workstation or all ChatGPT chats were configured.
-4. Production standard is Blender 5.1.2 LTS (`C:\Tools\Blender5.1\blender.exe`) +
-   official `io_scene_edm` 266743 (see the UNSAFEDCS-COMMON block in AGENTS.md).
+4. Production standard is Blender 5.0.1 (`C:\Program Files\Blender Foundation\Blender 5.0\blender.exe`) +
+   official `io_scene_edm` 258963 (see the UNSAFEDCS-COMMON block in AGENTS.md).
+   P.180 is the documented exception (Blender 5.1.2 LTS + exporter 266743).
    Upstream scripts may target Blender 5.2+; that is not the project standard.
-   Review/adapt upstream scripts for 5.1.2 and run a disposable
+   Review/adapt upstream scripts for 5.0.1 and run a disposable
    DCS_PIPELINE_TEST.blend smoke test. Do not assume backward compatibility,
    and do not treat untested 5.2+ (or a newer exporter) as an upgrade of the
-   accepted standard.
+   accepted standard. Never save a production master with a newer Blender than
+   the standard. A newer Blender or exporter becomes standard only after an
+   exporter load + export PASS on Windows, a DCS PASS, and matg's ok.
 5. Generic ORM/export/rig presets are not DCS contracts. Preserve mechanical pivots,
    clickable boundaries and DCS arguments. The official EDM exporter remains a
    separate dependency. No automatic decimation or overwriting accepted masters.

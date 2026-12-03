@@ -1,7 +1,7 @@
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v3 -->
-## UNSAFEdcs common agent rules (v3, 2026-12-03)
+<!-- UNSAFEDCS-COMMON v4 -->
+## UNSAFEdcs common agent rules (v4, 2026-12-03)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -16,7 +16,11 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 6. DCS install: `F:\Eagle Dynamics\DCS World OpenBeta`. Saved Games: `E:\saved games\DCS.openbeta`.
 
 **Blender / EDM**
-7. Standard production toolchain for every project: Blender 5.1.2 LTS (`C:\Tools\Blender5.1\blender.exe`) + official `io_scene_edm` exporter 266743. Evidence: P.180 PASS 2026-11-11 (`docs/P180_BLENDER51_MIGRATION_20261111.md`, `docs/TOOLCHAIN.md`); AMX side-by-side test 2026-11-11 (amx-dcs `docs/TOOLING_BLENDER_EDM.md`). No newer Blender or exporter combination has a recorded project test; do not treat untested 5.2+ (or a newer exporter) as the standard. Never open or save a production master with Blender 4.2. Older-format masters stay listed in the project's `<!-- TEMP-MIGRATION -->` section until converted (open in 5.1.2, save as a new version, re-run EDM smoke export, keep the old file as backup). Do not claim a conversion was done without recorded evidence.
+7. Standard production toolchain for every project: Blender 5.0.1 (`C:\Program Files\Blender Foundation\Blender 5.0\blender.exe`) + official `io_scene_edm` `(1, 0, "258963")`. Evidence: amx-dcs `docs/TOOLCHAIN.md` (PASS 2026-09-23) — official exporter loads and a 303-byte smoke `.edm` exported on 5.0.1; official exporter does not load on 4.2.1. Never open or save a production master with Blender 4.2.
+
+   A newer Blender or exporter becomes the common standard only after all of: (a) official exporter load + export PASS on Windows, (b) a DCS PASS, and (c) matg's explicit ok. An offline export alone is not a DCS PASS. Blender 5.1.2 LTS + `io_scene_edm` 266743 was side-by-side tested on 2026-11-11 (amx-dcs `docs/TOOLING_BLENDER_EDM.md`): copy export PASS, native SPOT light export FAIL, DCS runtime PENDING HUMAN — it is a candidate, not the common standard. No recorded project test exists for 5.2 or 5.3, or for later exporter builds (270115 / 270497).
+
+   Blender cannot save a `.blend` to an older format. Never save a production master with a newer Blender than this standard (a newer file may open in 5.0.1 only with a "expect loss of data" warning). Exception: P.180 stays on Blender 5.1.2 LTS (`C:\Tools\Blender5.1\blender.exe`) + official `io_scene_edm` 266743, because matg approved that migration on 2026-11-11 (`P180_AMI_RIG_REVIEW_R20_B512.blend` is the authority). Do not open those v0501 P.180 masters in 5.0.1.
 
 **GitHub**
 8. Prefer fewer, larger PRs grouped by system over many small ones.
@@ -36,4 +40,4 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 - This is a DCS mission / scripting tool (EW SIGINT), not an aircraft module. There is no LIVE aircraft install and no flight-model DLL.
 - Do not merge code or publish a release without matg's explicit ok. Docs/rules-only changes follow the common rule and may go directly to the default branch.
 - The Blender router in `.agents/skills/` applies only to Blender/3D tasks.
-- Blender: this repository has no 3D masters and no TEMP-MIGRATION list. If Blender/EDM work is ever needed, use the common standard (Blender 5.1.2 LTS + official `io_scene_edm` 266743).
+- Blender: this repository has no 3D masters and no TEMP-MIGRATION list. If Blender/EDM work is ever needed, use the common standard (Blender 5.0.1 + official `io_scene_edm` 258963).
