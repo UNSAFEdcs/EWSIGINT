@@ -1,7 +1,7 @@
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v2 -->
-## UNSAFEdcs common agent rules (v2, 2026-12-03)
+<!-- UNSAFEDCS-COMMON v3 -->
+## UNSAFEdcs common agent rules (v3, 2026-12-03)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -16,7 +16,7 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 6. DCS install: `F:\Eagle Dynamics\DCS World OpenBeta`. Saved Games: `E:\saved games\DCS.openbeta`.
 
 **Blender / EDM**
-7. Standard production toolchain: Blender 5.0.1 + official `io_scene_edm`. AMX production masters are v0500; never open or save a v0500 PROD master with Blender 4.2. Evidence: amx-dcs `docs/TOOLCHAIN.md` (PASS 2026-09-23). Do not upgrade the production Blender or exporter without matg's ok (upstream skill packs targeting newer Blender, and the current official exporter README listing 4.2.x / 4.5.x / 5.1.x LTS, are not an upgrade). If a project's current masters were saved in a newer Blender, that project's section is authoritative for those files; do not open them in an older Blender without a recorded test.
+7. Standard production toolchain for every project: Blender 5.1.2 LTS (`C:\Tools\Blender5.1\blender.exe`) + official `io_scene_edm` exporter 266743. Evidence: P.180 PASS 2026-11-11 (`docs/P180_BLENDER51_MIGRATION_20261111.md`, `docs/TOOLCHAIN.md`); AMX side-by-side test 2026-11-11 (amx-dcs `docs/TOOLING_BLENDER_EDM.md`). No newer Blender or exporter combination has a recorded project test; do not treat untested 5.2+ (or a newer exporter) as the standard. Never open or save a production master with Blender 4.2. Older-format masters stay listed in the project's `<!-- TEMP-MIGRATION -->` section until converted (open in 5.1.2, save as a new version, re-run EDM smoke export, keep the old file as backup). Do not claim a conversion was done without recorded evidence.
 
 **GitHub**
 8. Prefer fewer, larger PRs grouped by system over many small ones.
@@ -33,6 +33,7 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 
 ## Project rules - EWSIGINT (this repository)
 
-- EW/SIGINT mission Lua scripts (`EWsigint script *.lua`). Save as a new version; do not overwrite older script versions.
-- Lua files: LF, no BOM (common rule 5). The Blender router in `.agents/skills/` applies only to Blender/3D tasks.
-- Blender: this repository has no 3D masters. If Blender/EDM work is ever needed, use the common standard (Blender 5.0.1 + official `io_scene_edm`).
+- This is a DCS mission / scripting tool (EW SIGINT), not an aircraft module. There is no LIVE aircraft install and no flight-model DLL.
+- Do not merge code or publish a release without matg's explicit ok. Docs/rules-only changes follow the common rule and may go directly to the default branch.
+- The Blender router in `.agents/skills/` applies only to Blender/3D tasks.
+- Blender: this repository has no 3D masters and no TEMP-MIGRATION list. If Blender/EDM work is ever needed, use the common standard (Blender 5.1.2 LTS + official `io_scene_edm` 266743).
