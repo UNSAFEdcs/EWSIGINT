@@ -1,7 +1,8 @@
+
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v4 -->
-## UNSAFEdcs common agent rules (v4, 2026-12-03)
+<!-- UNSAFEDCS-COMMON v5 -->
+## UNSAFEdcs common agent rules (v5, 2026-12-06)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -30,9 +31,10 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 **Evidence**
 11. Never fabricate a PASS. Offline checks (syntax, hashes, harness, Blender/ModelViewer) are not a DCS or flight PASS; only matg's test is.
 12. Prove the cause before proposing a new or changed DLL.
+13. Record every test result and every relevant finding in the repository immediately: comment on the related issue or PR, or open a new issue if none exists. Include date and time (Asia/Dubai), the build or commit and any DLL hash, short exact evidence (log lines, file names), and the verdict (PASS / FAIL / INCONCLUSIVE, or the measurement). Chat messages and assistant memory are never the record. If a later document or commit contradicts a recorded result, correct it and cite the earlier record.
 
 **Catalog**
-13. Useful upstream repositories and skills: [REPOSITORIES.md](https://github.com/UNSAFEdcs/amx-dcs/blob/main/tools/shared-blender-skills/unsafedcs-blender-pipeline/references/REPOSITORIES.md) in UNSAFEdcs/amx-dcs. Entries are researched candidates, not installed dependencies.
+14. Useful upstream repositories and skills: [REPOSITORIES.md](https://github.com/UNSAFEdcs/amx-dcs/blob/main/tools/shared-blender-skills/unsafedcs-blender-pipeline/references/REPOSITORIES.md) in UNSAFEdcs/amx-dcs. Entries are researched candidates, not installed dependencies.
 <!-- /UNSAFEDCS-COMMON -->
 
 ## Project rules - EWSIGINT (this repository)
@@ -41,3 +43,5 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 - Do not merge code or publish a release without matg's explicit ok. Docs/rules-only changes follow the common rule and may go directly to the default branch.
 - The Blender router in `.agents/skills/` applies only to Blender/3D tasks.
 - Blender: this repository has no 3D masters and no TEMP-MIGRATION list. If Blender/EDM work is ever needed, use the common standard (Blender 5.0.1 + official `io_scene_edm` 258963).
+
+
