@@ -1,8 +1,8 @@
 
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v5 -->
-## UNSAFEdcs common agent rules (v5, 2026-12-06)
+<!-- UNSAFEDCS-COMMON v6 -->
+## UNSAFEdcs common agent rules (v6, 2026-12-09)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -35,6 +35,10 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 
 **Catalog**
 14. Useful upstream repositories and skills: [REPOSITORIES.md](https://github.com/UNSAFEdcs/amx-dcs/blob/main/tools/shared-blender-skills/unsafedcs-blender-pipeline/references/REPOSITORIES.md) in UNSAFEdcs/amx-dcs. Entries are researched candidates, not installed dependencies.
+
+**Backups and naming (owner 2026-12-09)**
+15. Backups never go in LIVE. Backup files and folders (`*.pre_*`, `*.bak*`, `*.orig`, `*.old`, old copies, `backups/` folders) are never created in, and never left in, a LIVE mod folder (`Saved Games\DCS.openbeta\Mods\...`) or a core DCS folder. Before any LIVE install the backup is written to the repository / work area, outside the mod tree (Su-35: inside `E:\su35 standalone`, for example `E:\su35 standalone\backups\` or `E:\su35 standalone\live_backups\`), and verified with SHA256. After the install, the install procedure verifies that no backup file or backup folder is left in LIVE, and records the result.
+16. No work codes in names. Names of files, folders, systems, devices, indicators, functions, variables and globals never contain work codes: issue or PR numbers, task tags (for example `MAWS244`, `t####u`), `DM-xx`, stage or phase numbers, or the date of a job. A system called MAWS is named MAWS. Work references belong only in issues, PRs and commit messages, never in code names or code comments.
 <!-- /UNSAFEDCS-COMMON -->
 
 ## Project rules - EWSIGINT (this repository)
