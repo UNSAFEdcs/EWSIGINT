@@ -1,8 +1,8 @@
 
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v6 -->
-## UNSAFEdcs common agent rules (v6, 2026-12-09)
+<!-- UNSAFEDCS-COMMON v7 -->
+## UNSAFEdcs common agent rules (v7, 2026-12-19)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -39,6 +39,17 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 **Backups and naming (owner 2026-12-09)**
 15. Backups never go in LIVE. Backup files and folders (`*.pre_*`, `*.bak*`, `*.orig`, `*.old`, old copies, `backups/` folders) are never created in, and never left in, a LIVE mod folder (`Saved Games\DCS.openbeta\Mods\...`) or a core DCS folder. Before any LIVE install the backup is written to the repository / work area, outside the mod tree (Su-35: inside `E:\su35 standalone`, for example `E:\su35 standalone\backups\` or `E:\su35 standalone\live_backups\`), and verified with SHA256. After the install, the install procedure verifies that no backup file or backup folder is left in LIVE, and records the result.
 16. No work codes in names. Names of files, folders, systems, devices, indicators, functions, variables and globals never contain work codes: issue or PR numbers, task tags (for example `MAWS244`, `t####u`), `DM-xx`, stage or phase numbers, or the date of a job. A system called MAWS is named MAWS. Work references belong only in issues, PRs and commit messages, never in code names or code comments.
+
+**Owner rules from the Su-35 repository, now common (propagated in v7)**
+17. Standing rules that the owner states in chat are written into the repository rules, not kept only in an agent's private memory.
+18. Every close of a PR or issue, and every merge, carries a comment in English that states why and cites the evidence: the owner PASS (date and message), the merge commit SHA, or "superseded by #N". Merge or close only when the evidence exists; when it is uncertain (partial PASS, no PASS, code not on the default branch, a protected item), ask the owner item by item instead of closing. Remove the `active` label from whatever is closed or merged.
+19. GitHub label `active`: every open pull request or issue that is in progress, or whose fix is installed in LIVE and still awaiting owner PASS, carries the repository label `active` (green) where that label exists. Apply it when work starts or when a fix is installed in LIVE. Remove it when the item is closed, or merged and owner-PASS, or paused (work stopped and not in LIVE). Do not remove other labels. Do not use `active` on paused items unless work has resumed.
+20. End-of-job cleanup: at the completion of every job, automatically clean up: turn off all diagnostic logs, remove temporary or work comments and any unneeded files from the repository and the owner PC. At every DLL recompile, disable all unneeded DLL logs.
+21. No game hooks: never add, install or ship GameGUI/Export hooks or scripts in Saved Games `Scripts\Hooks` or `Scripts\Export.lua` (or anything `dofile`d from them) for a mod. Runtime data comes from the mod itself (cockpit Lua and its native DLL), runtime-validated, fail closed with a log.
+22. Clean Lua structure: when modifying or adding components or code, use the current clean Lua structure of the project. Put code into the existing files and modules. Never create extra Lua files, never use work-code or task names (issue numbers or fix tags) in file, function or variable names, and never leave work or task comments in files.
+
+**Architecture (owner 2026-12-19)**
+23. New systems must be implemented in native DLL (C++). Lua is kept strictly to the bare minimum required, for example DCS registration, `device_init` / entry wiring, and cockpit clickable or indicator glue where DCS requires Lua. This applies to every DCS mod repository. In tool repositories that are not aircraft modules, it applies only if DCS mod systems are added there.
 <!-- /UNSAFEDCS-COMMON -->
 
 ## Project rules - EWSIGINT (this repository)
