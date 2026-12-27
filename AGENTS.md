@@ -1,8 +1,8 @@
 
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v7 -->
-## UNSAFEdcs common agent rules (v7, 2026-12-19)
+<!-- UNSAFEDCS-COMMON v8 -->
+## UNSAFEdcs common agent rules (v8, 2026-12-27)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -22,6 +22,13 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
    A newer Blender or exporter becomes the common standard only after all of: (a) official exporter load + export PASS on Windows, (b) a DCS PASS, and (c) matg's explicit ok. An offline export alone is not a DCS PASS. Blender 5.1.2 LTS + `io_scene_edm` 266743 was side-by-side tested on 2026-11-11 (amx-dcs `docs/TOOLING_BLENDER_EDM.md`): copy export PASS, native SPOT light export FAIL, DCS runtime PENDING HUMAN — it is a candidate, not the common standard. No recorded project test exists for 5.2 or 5.3, or for later exporter builds (270115 / 270497).
 
    Blender cannot save a `.blend` to an older format. Never save a production master with a newer Blender than this standard (a newer file may open in 5.0.1 only with a "expect loss of data" warning). Exception: P.180 stays on Blender 5.1.2 LTS (`C:\Tools\Blender5.1\blender.exe`) + official `io_scene_edm` 266743, because matg approved that migration on 2026-11-11 (`P180_AMI_RIG_REVIEW_R20_B512.blend` is the authority). Do not open those v0501 P.180 masters in 5.0.1.
+
+**Shared 3D suite**
+7a. Automatically use the `unsafedcs-3d` skill for relevant 3D work in every current and future UNSAFEdcs project. Skip unrelated tasks such as Lua logic, flight dynamics and release administration. On Windows read `$HOME\.agents\skills\unsafedcs-3d\SKILL.md` and use `$u = "$HOME\AppData\Local\UNSAFEdcs\Suite3D\u3d.cmd"` in PowerShell. See `Guida.txt` beside the launcher. Run `& $u doctor` if availability is uncertain. If unavailable, report the limitation and continue with available checks.
+
+- Run `& $u qa` on supported mesh inputs and changed derivatives. Use `compare` for corresponding revisions or LODs in matching units and coordinates, and `view` for offline geometry or cockpit control previews. Use CadQuery for dimensioned parts, Manifold for solid booleans and MeshLab for requested cleanup on copies.
+- Use project-local inputs and fresh outputs. Keep embedded geometry in HTML private unless sharing is authorized. Inspect findings before repairs and preserve UVs, pivots, animation and clickable boundaries. For Blender and EDM follow `unsafedcs-blender-pipeline` and the approved project toolchain. Use supported intermediates for suite checks. Record input hashes, results and limits separately from DCS acceptance.
+- When initializing a new UNSAFEdcs repository, include the current shared block in its root `AGENTS.md` and keep its project rules separate.
 
 **GitHub**
 8. Prefer fewer, larger PRs grouped by system over many small ones.
