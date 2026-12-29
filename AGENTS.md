@@ -66,4 +66,6 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 - The Blender router in `.agents/skills/` applies only to Blender/3D tasks.
 - Blender: this repository has no 3D masters and no TEMP-MIGRATION list. If Blender/EDM work is ever needed, use the common standard (Blender 5.0.1 + official `io_scene_edm` 258963).
 
+## Release branches
 
+Follow [the release channel procedure](docs/RELEASE_CHANNELS.md). Keep `main`, `live` and `RC` permanently, outside PR branch cleanup. Use separate PR branches. Rebuild `live` from selected revisions, explicitly pin tested candidates on `RC` and reserve `main` for approved stable packs. Keep owner approval gates for merges, installs and publication.
