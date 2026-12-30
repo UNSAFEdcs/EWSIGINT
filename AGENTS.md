@@ -1,8 +1,8 @@
 
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v8 -->
-## UNSAFEdcs common agent rules (v8, 2026-12-27)
+<!-- UNSAFEDCS-COMMON v9 -->
+## UNSAFEdcs common agent rules (v9, 2026-12-30)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -57,6 +57,11 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 
 **Architecture (owner 2026-12-19)**
 23. New systems must be implemented in native DLL (C++). Lua is kept strictly to the bare minimum required, for example DCS registration, `device_init` / entry wiring, and cockpit clickable or indicator glue where DCS requires Lua. This applies to every DCS mod repository. In tool repositories that are not aircraft modules, it applies only if DCS mod systems are added there.
+24. Use one project root on E: per project. Reuse its established folder and organize everything beneath it by purpose, including the repository, linked worktrees, source assets, 3D work, builds, tests, exports, reports, logs and verified rollback files. Use the same root for variants and companion release repositories. Do not create a second project tree in a chat workspace, a user profile, Desktop, Downloads, a system temp folder or another drive. Configure project-specific temporary output inside the project. Leave application-managed data alone.
+25. Keep only live content in LIVE and Saved Games. Never stage builds, sources, backups, previous versions, offline tests, exports, reports or development tools there. Preserve required runtime scripts, user saves, settings, missions and DCS-managed data. Route project diagnostics and recordings into the project folder. Move completed work out of LIVE after verifying the destination and all dependencies. Do not scatter backups or extra copies elsewhere on the PC.
+26. All project code belongs in the project's source repository. This includes build, installation, export, migration, test and automation scripts. Work on a branch in that repository, track the code in Git and follow the existing review and publication rules. Keep credentials, personal data, third-party proprietary files, machine caches and generated output out of commits. Respect repository visibility, release-only repositories and asset policies.
+27. Keep only the three latest working versions of each 3D asset or distinct variant, including the current one. Count autosaves and duplicate checkpoints toward that limit. Keep separate assets, required dependencies and unique unmerged work distinct. Before pruning, verify the version sequence, retained files and references. Resolve ambiguous versions or unique changes before removal. Do not recreate superseded copies in another archive.
+28. At the start and end of each task, verify the project root, Git status and worktrees, output paths, LIVE and Saved Games. Clean up task leftovers, verify moved files by SHA-256, test the paths that use them and report any exceptions. Apply these rules to existing and future projects.
 <!-- /UNSAFEDCS-COMMON -->
 
 ## Project rules - EWSIGINT (this repository)
