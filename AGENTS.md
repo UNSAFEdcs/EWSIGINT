@@ -1,8 +1,8 @@
 
 # AGENTS.md - EWSIGINT
 
-<!-- UNSAFEDCS-COMMON v9 -->
-## UNSAFEdcs common agent rules (v9, 2026-12-30)
+<!-- UNSAFEDCS-COMMON v10 -->
+## UNSAFEdcs common agent rules (v10, 2026-12-30)
 
 Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every UNSAFEdcs repository. This block is identical in all of them; edit it everywhere together and bump the version. Project-specific rules follow in the project section below. If a project rule adds an owner-stated exception, that exception applies to that project only.
 
@@ -62,6 +62,7 @@ Applies to every agent (Grok, ChatGPT, Codex / GPT-6.2 Astra, Cursor) in every U
 26. All project code belongs in the project's source repository. This includes build, installation, export, migration, test and automation scripts. Work on a branch in that repository, track the code in Git and follow the existing review and publication rules. Keep credentials, personal data, third-party proprietary files, machine caches and generated output out of commits. Respect repository visibility, release-only repositories and asset policies.
 27. Keep only the three latest working versions of each 3D asset or distinct variant, including the current one. Count autosaves and duplicate checkpoints toward that limit. Keep separate assets, required dependencies and unique unmerged work distinct. Before pruning, verify the version sequence, retained files and references. Resolve ambiguous versions or unique changes before removal. Do not recreate superseded copies in another archive.
 28. At the start and end of each task, verify the project root, Git status and worktrees, output paths, LIVE and Saved Games. Clean up task leftovers, verify moved files by SHA-256, test the paths that use them and report any exceptions. Apply these rules to existing and future projects.
+29. Do not create local Git commits for code, even as an intermediate step before a push. Create code commits directly on the authorized remote working branch using the repository host. Keep the remote repository and the related pull request current as work progresses. Verify that the intended files and commit are on the remote branch before reporting completion. Local editing and testing remain allowed. If remote publication is blocked, preserve the work and report what remains unpublished. Respect existing approval, review, privacy and release rules.
 <!-- /UNSAFEDCS-COMMON -->
 
 ## Project rules - EWSIGINT (this repository)
